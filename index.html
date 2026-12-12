@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shekhar Kurella · Product Reliability Engineering</title>
+<meta name="description" content="Shekhar Kurella — Director, Product Reliability Engineering at InvoiceCloud. 20 years in performance engineering and SRE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #16181d;
+    --muted: #5c6370;
+    --line: #e6e8ec;
+    --bg: #ffffff;
+    --soft: #f6f7f9;
+    --accent: #0f766e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.65; font-size: 17px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line); z-index: 10; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .brand { font-weight: 700; color: var(--ink); }
+  nav ul { list-style: none; display: flex; gap: 24px; font-size: 15px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--ink); text-decoration: none; }
+
+  header { padding: 96px 0 72px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.1; margin: 12px 0 20px; letter-spacing: -.02em; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 640px; }
+  .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+  .btn:hover { text-decoration: none; opacity: .88; }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; font-weight: 600; }
+  p + p { margin-top: 14px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+  .stat { background: var(--soft); border-radius: 10px; padding: 20px; }
+  .stat b { display: block; font-size: 30px; letter-spacing: -.02em; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .job { position: relative; padding-bottom: 32px; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: -28px; top: 8px; width: 12px; height: 12px; border-radius: 50%;
+                 background: var(--bg); border: 2px solid var(--accent); }
+  .job.current::before { background: var(--accent); }
+  .job h3 { font-size: 18px; }
+  .job .org { color: var(--accent); font-weight: 600; }
+  .job .when { color: var(--muted); font-size: 14px; }
+  .job p { color: var(--muted); margin-top: 6px; font-size: 16px; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .skill { border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .skill h3 { font-size: 16px; margin-bottom: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--soft); border-radius: 999px; padding: 3px 10px; font-size: 13px; color: var(--muted); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .list { list-style: none; }
+  .list li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .list li:last-child { border-bottom: 0; }
+  .list small { display: block; color: var(--muted); }
+
+  .contact { background: var(--soft); border-radius: 14px; padding: 40px; text-align: center; }
+  .contact h3 { font-size: 26px; margin-bottom: 8px; letter-spacing: -.01em; }
+  .contact p { color: var(--muted); }
+  .contact .cta { justify-content: center; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 680px) {
+    nav ul { display: none; }
+    header { padding: 64px 0 48px; }
+    .stats, .two { grid-template-columns: 1fr; }
+    .contact { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">Shekhar Kurella</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Hyderabad, India</div>
+    <h1>Making software fast, stable and dependable.</h1>
+    <p class="lede">I'm Shekhar Kurella, Director of Product Reliability Engineering at InvoiceCloud. I've spent 20 years in performance engineering and SRE, keeping large systems in banking, consumer goods and payments running well.</p>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="#experience">See my experience</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p>I lead reliability for a payments platform: performance, observability, incident response and the engineering practices that stop problems before customers notice them. My view is simple. Reliability is a product feature, and it should be designed, measured and improved like any other.</p>
+    <p>I started out in functional and automation testing. That led to performance engineering, then to leading teams through cloud migration and modern SRE at Bank of America, Wells Fargo and PepsiCo. I've also studied machine learning and AI, and I'm interested in how they can make operations smarter.</p>
+    <p>Away from work, I'm usually on a bicycle or a hiking trail.</p>
+    <div class="stats">
+      <div class="stat"><b>20</b><span>years in IT</span></div>
+      <div class="stat"><b>4</b><span>global enterprises</span></div>
+      <div class="stat"><b>SRE</b><span>performance · observability · cloud</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="job current">
+        <h3>Director, Product Reliability Engineering</h3>
+        <div class="org">InvoiceCloud</div>
+        <div class="when">Jan 2025 – Present · Hyderabad</div>
+        <p>I lead product reliability engineering for InvoiceCloud's online billing and payments platform, covering performance, availability, observability and incident management.</p>
+      </div>
+      <div class="job">
+        <h3>Performance Engineering &amp; SRE Leadership</h3>
+        <div class="org">PepsiCo</div>
+        <p>I led performance and reliability engineering for enterprise applications.</p>
+      </div>
+      <div class="job">
+        <h3>Engineering Associate Manager · Technology Manager · Lead Quality Analyst</h3>
+        <div class="org">Wells Fargo</div>
+        <div class="when">2012 onward</div>
+        <p>I grew from lead quality analyst to engineering manager, leading performance engineering, automation, APM (AppDynamics) and cloud migration. I received the Wells Fargo Annual Conclave Award twice.</p>
+      </div>
+      <div class="job">
+        <h3>Performance Engineering</h3>
+        <div class="org">Bank of America</div>
+        <p>I did performance and reliability engineering for large-scale banking systems.</p>
+      </div>
+      <div class="job">
+        <h3>Senior Consultant</h3>
+        <div class="org">Alliance Global Services</div>
+        <div class="when">2011 – 2012</div>
+        <p>I worked on functional, automation and performance testing for client applications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills &amp; expertise</h2>
+    <div class="skills">
+      <div class="skill">
+        <h3>Reliability &amp; SRE</h3>
+        <div class="tags"><span class="tag">SLOs &amp; error budgets</span><span class="tag">Incident management</span><span class="tag">Capacity planning</span><span class="tag">Resilience</span></div>
+      </div>
+      <div class="skill">
+        <h3>Performance Engineering</h3>
+        <div class="tags"><span class="tag">Load &amp; stress testing</span><span class="tag">Tuning</span><span class="tag">Bottleneck analysis</span></div>
+      </div>
+      <div class="skill">
+        <h3>Observability</h3>
+        <div class="tags"><span class="tag">AppDynamics</span><span class="tag">APM</span><span class="tag">Monitoring &amp; alerting</span></div>
+      </div>
+      <div class="skill">
+        <h3>Cloud &amp; DevOps</h3>
+        <div class="tags"><span class="tag">Azure</span><span class="tag">Cloud migration</span><span class="tag">CI/CD</span></div>
+      </div>
+      <div class="skill">
+        <h3>Automation</h3>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Selenium</span><span class="tag">Python</span></div>
+      </div>
+      <div class="skill">
+        <h3>Leadership</h3>
+        <div class="tags"><span class="tag">Building teams</span><span class="tag">Scrum (CSM)</span><span class="tag">AI / ML</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>Education &amp; certifications</h2>
+      <ul class="list">
+        <li>Post Graduate Programme, Machine Learning &amp; AI<small>IIIT Bangalore</small></li>
+        <li>MBA, IT &amp; Systems</li>
+        <li>PG Diploma in Management<small>Magnus</small></li>
+        <li>Higher Diploma in Software Engineering<small>Aptech</small></li>
+        <li>B.Com (Computers)<small>Osmania University</small></li>
+        <li>Microsoft Certified Systems Engineer · Certified ScrumMaster</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Recognition</h2>
+      <ul class="list">
+        <li>Wells Fargo Annual Conclave Award &amp; Gold Coin<small>2018</small></li>
+        <li>Wells Fargo Annual Conclave Award &amp; Gold Coin<small>2015</small></li>
+        <li>Service Excellence nominee<small>2013</small></li>
+        <li>Multiple Champion Awards</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h3>Let's talk reliability.</h3>
+      <p>I'm happy to connect about SRE, performance engineering or building reliability teams.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/sekharkurella" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Shekhar Kurella · Hyderabad</div>
+</footer>
+
+</body>
+</html>
